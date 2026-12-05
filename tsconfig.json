@@ -11,7 +11,7 @@
      * 4. "erasableSyntaxOnly" is the default in TS 7 (can remove explicit setting)
      * 5. "esModuleInterop" may need review (verbatimModuleSyntax changes behavior)
      * 6. "outDir" is no longer needed — tsc is type-checker only, use tsup/esbuild
-     *    for JS emit. Update build script: "build": "tsup"
+     *    for JS emit. Update build script: "tsup"
      * 7. All imports must use "import type" for type-only imports
      * 8. "forceConsistentCasingInFileNames" is the default in TS 7
      * =========================================================================== */
@@ -22,23 +22,23 @@
 
     "rootDir": "./src",
     /* Modules */
-    "module": "NodeNext" /* TS 7: change to "NodeNext" */,
-    "moduleResolution": "nodenext" /* TS 7: change to "nodenext" */,
+    "module": "Node16",
+    "moduleResolution": "node16",
     "resolveJsonModule": true,
 
     /* Emit */
-    "outDir": "dist" /* TS 7: remove — tsc no longer emits JS, use tsup instead */,
+    "outDir": "dist",
 
     /* Interop Constraints */
-    "isolatedModules": true /* TS 7: replace with "verbatimModuleSyntax": true */,
-    "erasableSyntaxOnly": true /* TS 7: default behavior, can remove explicit setting */,
-    "esModuleInterop": true /* TS 7: review — may conflict with verbatimModuleSyntax */,
-    "forceConsistentCasingInFileNames": true /* TS 7: default behavior, can remove */,
+    "isolatedModules": true,
+    "erasableSyntaxOnly": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
 
     /* Type Checking */
     "strict": true,
     "noImplicitAny": true,
-    "noUnusedLocals": false,
+    "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,

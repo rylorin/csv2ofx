@@ -61,7 +61,7 @@ export class CsvGenerator {
       const isin = stmt.isin || "";
       const securityName = stmt.securityName || "";
       const shares = stmt.shares !== undefined ? `${stmt.shares}`.replace(".", ",") : "";
-      const _price = stmt.price !== undefined ? `${stmt.price}`.replace(".", ",") : "";
+      // const _price = stmt.price !== undefined ? `${stmt.price}`.replace(".", ",") : "";
       const fees = stmt.feeAmount !== undefined ? `${stmt.feeAmount}`.replace(".", ",") : "";
       const taxes = ""; // Optional if there's no direct taxes field
       const note = stmt.reference || stmt.payee || stmt.memo || "";

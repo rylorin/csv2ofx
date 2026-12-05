@@ -39,13 +39,13 @@ export class App {
           account = config.get("account");
         }
       }
-      if (!account) throw "Account missing";
+      if (!account) throw new Error("Account missing");
       if (!model) {
         if (account && config.has(`accounts.${account}.model`)) {
           model = config.get(`accounts.${account}.model`);
         }
       }
-      if (!model) throw "Model missing";
+      if (!model) throw new Error("Model missing");
 
       // Get configuration
       const columns = this.configManager.getColumns(model);

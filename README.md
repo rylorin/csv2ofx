@@ -270,6 +270,19 @@ The generated OFX file will include:
 - Memos combining category and labels
 - Final balance
 
+## Development
+
+The project uses TypeScript, ESLint, Prettier, and Vitest. Available scripts:
+
+| Script | Description |
+|--------|-------------|
+| `yarn build` | Compile TypeScript to `dist/` |
+| `yarn dev` | Run with hot-reload via `tsx` |
+| `yarn lint` | Run Prettier and ESLint checks |
+| `yarn type-check` | Run TypeScript compiler checks without emitting |
+| `yarn test` | Run the Vitest test suite |
+| `yarn qc` | Run lint + type-check + test |
+
 ## Contributing
 
 Contributions are welcome! Please fork the repository and submit a pull request.

@@ -23,7 +23,7 @@ export function initConfig(): void {
   process.env["NODE_CONFIG_DIR"] = allPaths.join(path.delimiter);
 
   // Force node-config to re-read with updated NODE_CONFIG_DIR
-  const _config = require("config"); // eslint-disable-line @typescript-eslint/no-require-imports
+  void require("config"); // eslint-disable-line @typescript-eslint/no-require-imports
   // console.log(
   //   "Config dir:",
   //   process.env["NODE_ENV"],

@@ -61,5 +61,5 @@ export default tseslint.config(
       strict: "error",
     },
   },
-  { ignores: ["node_modules/*", "build/*", "**/*.spec.ts", "*.config.mjs"] },
+  { ignores: ["node_modules/*", "build/*", "src/tests/**", "**/*.spec.ts", "*.config.mjs"] },
 );
