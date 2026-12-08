@@ -1,6 +1,6 @@
 # csv2ofx
 
-![Version](https://img.shields.io/github/package-json/v/rylorin/csv2ofx)
+[![Version](https://img.shields.io/github/package-json/v/rylorin/csv2ofx)](https://github.com/rylorin/csv2ofx/tags)
 [![Publish](https://github.com/rylorin/csv2ofx/actions/workflows/npm-publish.yml/badge.svg)](https://github.com/rylorin/csv2ofx/actions/workflows/npm-publish.yml)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Downloads](https://img.shields.io/npm/dt/csv2ofx.svg)
