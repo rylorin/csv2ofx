@@ -27,5 +27,8 @@ jobs:
       - name: Lint test
         run: yarn lint
 
+      - name: Types check
+        run: yarn type-check
+
       - name: Run tests
         run: yarn test
