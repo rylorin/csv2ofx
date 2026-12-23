@@ -104,6 +104,8 @@ npx csv2ofx --model input.csv output.[ofx|csv]
 
 - `models.{modelName}.encoding`: File encoding (e.g., utf-8, latin1)
 - `models.{modelName}.delimiter`: CSV delimiter character
+- `models.{modelName}.separator`: Decimal separator for numeric fields (e.g. "," or ".", default: ".")
+- `models.{modelName}.relax_column_count`: Allow records with varying field lengths (e.g. trailing delimiters), default: `false`
 - `models.{modelName}.date_format`: Date format using Luxon format tokens
 - `models.{modelName}.from_line`: First line to process (1-based)
 - `models.{modelName}.to_line`: Last line to process (1-based)
@@ -115,7 +117,9 @@ npx csv2ofx --model input.csv output.[ofx|csv]
 - `columns.date`: Column index for the date field (1-based)
 - `columns.payee`: Column index for the payee field (1-based)
 - `columns.category`: Column index for the category field (1-based)
-- `columns.amount`: Column index for the amount field (1-based)
+- `columns.amount`: Column index for the amount field (1-based). Mutually exclusive with `debit`/`credit`.
+- `columns.debit`: Optional column index for the debit field (1-based). Mutually exclusive with `amount`. When set, the amount is stored as a negative value (`-Math.abs(debit)`).
+- `columns.credit`: Optional column index for the credit field (1-based). Mutually exclusive with `amount`. When set, the amount is stored as a positive value (`+credit`).
 - `columns.memo`: Optional column index for the memo field (1-based)
 - `columns.label`: Optional column index for the label field (1-based)
 - `columns.reference`: Optional column index for the reference field (1-based)
@@ -274,14 +278,14 @@ The generated OFX file will include:
 
 The project uses TypeScript, ESLint, Prettier, and Vitest. Available scripts:
 
-| Script | Description |
-|--------|-------------|
-| `yarn build` | Compile TypeScript to `dist/` |
-| `yarn dev` | Run with hot-reload via `tsx` |
-| `yarn lint` | Run Prettier and ESLint checks |
+| Script            | Description                                     |
+| ----------------- | ----------------------------------------------- |
+| `yarn build`      | Compile TypeScript to `dist/`                   |
+| `yarn dev`        | Run with hot-reload via `tsx`                   |
+| `yarn lint`       | Run Prettier and ESLint checks                  |
 | `yarn type-check` | Run TypeScript compiler checks without emitting |
-| `yarn test` | Run the Vitest test suite |
-| `yarn qc` | Run lint + type-check + test |
+| `yarn test`       | Run the Vitest test suite                       |
+| `yarn qc`         | Run lint + type-check + test                    |
 
 ## Contributing
 

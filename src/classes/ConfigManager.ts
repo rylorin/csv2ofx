@@ -162,6 +162,19 @@ export class ConfigManager {
   }
 
   /**
+   * Gets whether to relax column count validation for a specific model
+   * @param model The model name to get the setting for
+   * @returns Whether to allow records with varying field lengths (default: false)
+   */
+  public getModelRelaxColumnCount(model: string): boolean {
+    return this.getCached(`relaxColumnCount:${model}`, () =>
+      this.config.has(`models.${model}.relax_column_count`)
+        ? this.config.get<boolean>(`models.${model}.relax_column_count`)
+        : false,
+    );
+  }
+
+  /**
    * Gets the account filter for a specific account
    * @param account The account name to get account ID for
    * @returns The filter string

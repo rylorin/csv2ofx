@@ -85,13 +85,20 @@ export class CsvParser {
     return undefined;
   }
 
+  private parseNumberColumn(line: CsvLine, colIndex?: number | null): number {
+    if (!colIndex) return 0;
+    const str = line[colIndex - 1];
+    if (!str || str.trim() === "") return 0;
+    const val = parseFloat(str.replaceAll(this.thousands_separator, "").replace(this.decimals_separator, "."));
+    return isNaN(val) ? 0 : val;
+  }
+
   private getAmount(line: CsvLine): number {
-    const col = this.columns.amount - 1;
-    const amountStr = line[col] ?? "0";
-    if (amountStr.trim() === "") return 0;
-    const amount = parseFloat(amountStr.replaceAll(this.thousands_separator, "").replace(this.decimals_separator, "."));
-    // console.log("amount", amountStr, amount);
-    return isNaN(amount) ? 0 : amount;
+    return (
+      this.parseNumberColumn(line, this.columns.amount) +
+      this.parseNumberColumn(line, this.columns.credit) -
+      Math.abs(this.parseNumberColumn(line, this.columns.debit))
+    );
   }
 
   private getNumberField(line: CsvLine, colIndex?: number | null): number | undefined {
@@ -165,6 +172,7 @@ export class CsvParser {
         from_line: this.configManager.getModelFromLine(this.model),
         to_line: this.configManager.getModelToLine(this.model),
         relaxQuotes: true,
+        relax_column_count: this.configManager.getModelRelaxColumnCount(this.model),
       };
       const parser = parse(opts);
       // console.log("parser", opts, this.account, this.fromDate);

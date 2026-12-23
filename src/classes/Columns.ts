@@ -9,8 +9,12 @@ export interface Columns {
   payee: number;
   /** Column index for the category field (1-based) */
   category: number;
-  /** Column index for the amount field (1-based) */
-  amount: number;
+  /** Optional column index for the amount field (1-based). Mutually exclusive with debit/credit. */
+  amount?: number | null;
+  /** Optional column index for the debit field (1-based). Mutually exclusive with amount. When set, the amount is stored as a negative value (-Math.abs(debit)). */
+  debit?: number | null;
+  /** Optional column index for the credit field (1-based). Mutually exclusive with amount. When set, the amount is stored as a positive value (+credit). */
+  credit?: number | null;
   /** Optional column index for the memo field (1-based) */
   memo: number | null;
   /** Optional column index for the label field (1-based) */

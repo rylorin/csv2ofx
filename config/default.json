@@ -70,6 +70,20 @@
       "delimiter": ",",
       "encoding": "UTF-8",
       "from_line": 2
+    },
+    "Fortuneo": {
+      "delimiter": ";",
+      "encoding": "latin1",
+      "from_line": 2,
+      "date_format": "dd/MM/yyyy",
+      "separator": ",",
+      "relax_column_count": true,
+      "columns": {
+        "date": 1,
+        "payee": 3,
+        "debit": 4,
+        "credit": 5
+      }
     }
   },
   "account": "default",

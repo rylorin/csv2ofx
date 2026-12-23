@@ -99,6 +99,8 @@ There are currently **no unit tests** (no test framework like Jest/Vitest is ins
 ### Configuration Models
 - Defined in `config/default.json`.
 - `models`: Define how to parse CSVs (delimiter, columns, date format).
+  - The `columns` mapping supports either a single `amount` column, or a pair of `debit`/`credit` columns (mutually exclusive with `amount`). When using `debit`/`credit`, the amount is stored as `-Math.abs(debit)` for debits and `+credit` for credits.
+  - `relax_column_count` (default: `false`) allows records with varying field lengths (e.g. trailing delimiters). Enable it per-model when your CSV has inconsistent column counts.
 - `accounts`: Map account names to bank details and models.
 
 ## Important Notes for Agents
