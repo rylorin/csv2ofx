@@ -15,6 +15,10 @@ export class CsvGenerator {
     return new Date(datetime).toISOString().substring(0, 16);
   }
 
+  private escapeField(value: string): string {
+    return /[;"\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
+  }
+
   private mapCategoryToType(category: string): string {
     // Map common transaction types to Portfolio Performance French labels
     const catLower = category.toLowerCase().trim();
@@ -72,7 +76,22 @@ export class CsvGenerator {
       // Convert amount to string
       const amount = `${stmt.amount}`.replace(".", ",");
 
-      csv += `${date};${category};${amount};${currency};${underCurrency};${exchangeRate};${note};${ticker};${isin};${securityName};${shares};${fees};${taxes}\n`;
+      const fields = [
+        date,
+        category,
+        amount,
+        currency,
+        underCurrency,
+        exchangeRate,
+        note,
+        ticker,
+        isin,
+        securityName,
+        shares,
+        fees,
+        taxes,
+      ];
+      csv += `${fields.map((field) => this.escapeField(field)).join(";")}\n`;
     });
     return csv;
   }
