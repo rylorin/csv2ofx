@@ -38,6 +38,19 @@
         "account": 9
       }
     },
+    "RevolutSaving": {
+      "delimiter": ",",
+      "encoding": "utf8",
+      "from_line": 2,
+      "date_format": "d MMM yyyy, HH:mm:ss",
+      "locale": "fr",
+      "columns": {
+        "date": 1,
+        "payee": 2,
+        "amount": 3
+      },
+      "separator": ","
+    },
     "Trading212": {
       "mapping": {
         "Market buy": "Achat",

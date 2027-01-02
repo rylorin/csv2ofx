@@ -150,7 +150,11 @@ export class CsvParser {
   private getDate(line: CsvLine): DateTime {
     const col = this.columns.date - 1;
     const dateStr = line[col] ?? "";
-    const dt = DateTime.fromFormat(dateStr, this.configManager.getModelDateFormat(this.model), { zone: "UTC" });
+    const locale = this.configManager.getModelLocale(this.model);
+    const dt = DateTime.fromFormat(dateStr, this.configManager.getModelDateFormat(this.model), {
+      zone: "UTC",
+      ...(locale ? { locale } : {}),
+    });
     if (!dt.isValid) {
       throw new Error(`Invalid date format: ${dateStr}`);
     }

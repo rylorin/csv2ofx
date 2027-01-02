@@ -107,6 +107,7 @@ npx csv2ofx --model input.csv output.[ofx|csv]
 - `models.{modelName}.separator`: Decimal separator for numeric fields (e.g. "," or ".", default: ".")
 - `models.{modelName}.relax_column_count`: Allow records with varying field lengths (e.g. trailing delimiters), default: `false`
 - `models.{modelName}.date_format`: Date format using Luxon format tokens
+- `models.{modelName}.locale`: Locale for date parsing (e.g. `"fr"` for French month names like `déc.`, `janv.`…). Optional.
 - `models.{modelName}.from_line`: First line to process (1-based)
 - `models.{modelName}.to_line`: Last line to process (1-based)
 - `models.{modelName}.columns`: Column mapping configuration
@@ -201,6 +202,131 @@ npx csv2ofx --model input.csv output.[ofx|csv]
         "account": 8
       }
     }
+  }
+}
+```
+
+## Predefined Models
+
+`csv2ofx` ships with the following predefined models in `config/default.json`. You can use them directly with `--model <model_name>` or override them in your local configuration.
+
+| Model | Usage | Delimiter | Encoding | Date format | Locale |
+|-------|-------|-----------|----------|-------------|--------|
+| `Linxo` | Linxo export (tab-separated) | tab | utf16le | `dd/MM/yyyy` | — |
+| `Revolut` | Revolut standard export | `,` | utf8 | `yyyy-MM-dd HH:mm:ss` | — |
+| `RevolutSaving` | Revolut Épargne account | `,` | utf8 | `d MMM yyyy, HH:mm:ss` | `fr` |
+| `Trading212` | Trading 212 export | `,` | UTF-8 | `yyyy-LL-dd HH:mm:ssZZ` | — |
+| `Fortuneo` | Fortuneo export | `;` | latin1 | `dd/MM/yyyy` | — |
+
+### Linxo
+
+```json
+{
+  "delimiter": "\t",
+  "encoding": "utf16le",
+  "from_line": 2,
+  "date_format": "dd/MM/yyyy",
+  "columns": {
+    "date": 1,
+    "payee": 2,
+    "category": 3,
+    "amount": 4,
+    "memo": 5,
+    "label": 7,
+    "account": 8
+  },
+  "separator": ","
+}
+```
+
+### Revolut
+
+```json
+{
+  "delimiter": ",",
+  "encoding": "utf8",
+  "from_line": 2,
+  "date_format": "yyyy-MM-dd HH:mm:ss",
+  "columns": {
+    "category": 1,
+    "date": 3,
+    "payee": 5,
+    "amount": 6,
+    "account": 9
+  }
+}
+```
+
+### RevolutSaving
+
+```json
+{
+  "delimiter": ",",
+  "encoding": "utf8",
+  "from_line": 2,
+  "date_format": "d MMM yyyy, HH:mm:ss",
+  "locale": "fr",
+  "columns": {
+    "date": 1,
+    "payee": 2,
+    "amount": 3
+  }
+}
+```
+
+### Trading212
+
+```json
+{
+  "mapping": {
+    "Market buy": "Achat",
+    "Interest on cash": "Intérêts",
+    "Dividend (Dividend)": "Dividendes",
+    "Dividend (Interest)": "Dividendes",
+    "Deposit": "Dépôt",
+    "Spending cashback": "Remboursement de Frais",
+    "Card debit": "Retrait"
+  },
+  "columns": {
+    "type": 1,
+    "date": 2,
+    "isin": 3,
+    "ticker": 4,
+    "security_name": 5,
+    "memo": 6,
+    "reference": 7,
+    "shares": 8,
+    "price": 9,
+    "under_currency": 10,
+    "exchange_rate": 11,
+    "amount": 12,
+    "currency": 13,
+    "fee_amount": 14,
+    "payee": 16,
+    "category": 17
+  },
+  "date_format": "yyyy-LL-dd HH:mm:ssZZ",
+  "delimiter": ",",
+  "encoding": "UTF-8",
+  "from_line": 2
+}
+```
+
+### Fortuneo
+
+```json
+{
+  "delimiter": ";",
+  "encoding": "latin1",
+  "from_line": 2,
+  "date_format": "dd/MM/yyyy",
+  "separator": ",",
+  "relax_column_count": true,
+  "columns": {
+    "date": 1,
+    "payee": 3,
+    "debit": 4,
+    "credit": 5
   }
 }
 ```

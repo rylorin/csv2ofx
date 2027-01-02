@@ -121,6 +121,17 @@ export class ConfigManager {
   }
 
   /**
+   * Gets the locale for date parsing for a specific model
+   * @param model The model name to get locale for
+   * @returns The locale string or undefined if not configured
+   */
+  public getModelLocale(model: string): string | undefined {
+    return this.getCached(`locale:${model}`, () =>
+      this.config.has(`models.${model}.locale`) ? this.config.get<string>(`models.${model}.locale`) : undefined,
+    );
+  }
+
+  /**
    * Gets the delimiter for a specific model
    * @param model The model name to get delimiter for
    * @returns The delimiter string
